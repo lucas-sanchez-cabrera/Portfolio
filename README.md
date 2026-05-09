@@ -1,46 +1,64 @@
-# Astro Starter Kit: Basics
+# Portfolio - Lucas Sanchez Cabrera
 
-```sh
-npm create astro@latest -- --template basics
-```
+Portfolio personal desarrollado con Astro para mostrar perfil profesional, experiencia y proyectos.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Tecnologias
 
-## 🚀 Project Structure
+- Astro
+- HTML + CSS
+- JavaScript (en componentes Astro)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Secciones de la web
+
+- Inicio
+- Sobre mi
+- Experiencia
+- Proyectos
+- Contacto
+- Botones sociales (GitHub, LinkedIn y descarga de CV)
+
+## Estructura del proyecto
 
 ```text
 /
 ├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
+│   ├── favicon.svg
+│   ├── foto-lucas.jpg
+│   └── Lucas-Sanchez-Cabrera-CV.pdf
+├── src/
+│   ├── components/
+│   │   ├── About.astro
+│   │   ├── Contact.astro
+│   │   ├── Experience.astro
+│   │   ├── Hero.astro
+│   │   ├── Projects.astro
+│   │   └── SiteHeader.astro
+│   ├── layouts/
+│   │   └── Layout.astro
+│   ├── pages/
+│   │   └── index.astro
+│   └── styles/
+│       └── global.css
 └── package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Comandos
 
-## 🧞 Commands
+Ejecuta estos comandos desde la raiz del proyecto:
 
-All commands are run from the root of the project, from a terminal:
+- `npm install` - Instala dependencias.
+- `npm run dev` - Inicia el servidor de desarrollo en `http://localhost:4321`.
+- `npm run build` - Genera el build de produccion en `dist/`.
+- `npm run preview` - Previsualiza localmente el build de produccion.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Personalizacion rapida
 
-## 👀 Want to learn more?
+- Foto: reemplaza `public/foto-lucas.jpg`.
+- CV: reemplaza `public/Lucas-Sanchez-Cabrera-CV.pdf`.
+- Textos: edita los componentes de `src/components/`.
+- Colores globales: edita variables en `src/styles/global.css`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Autor
+
+Lucas Sanchez Cabrera  
+Programador Full Stack

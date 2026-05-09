@@ -1,0 +1,83 @@
+---
+const projects = [
+	{
+		title: "Stockise",
+		description:
+			"Aplicación para simplificar la gestión de inventario en negocios de cualquier tamaño, con control de stock en tiempo real e interfaz intuitiva.",
+		stack: ["React", "Node.js", "MongoDB", "TailwindCSS"],
+		url: "https://github.com/lucas-sanchez-cabrera/Stockise",
+	},
+	{
+		title: "NutriMarket",
+		description:
+			"Tienda online orientada a una experiencia de compra cómoda con reparto a domicilio, arquitectura full stack y enfoque en escalabilidad.",
+		stack: ["MySQL", "Spring Boot", "Java", "React", "TailwindCSS"],
+		url: "https://github.com/lucas-sanchez-cabrera/nutriMarket",
+	},
+];
+---
+
+<section id="proyectos" class="section">
+	<div class="container">
+		<h2 class="section-title">Proyectos</h2>
+		<div class="grid">
+			{
+				projects.map((project) => (
+					<article class="card">
+						<h3>{project.title}</h3>
+						<p class="section-text">{project.description}</p>
+						<p class="stack">{project.stack.join(" · ")}</p>
+						<a href={project.url} target="_blank" rel="noreferrer">Ver proyecto</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	article.card {
+		padding: 1.2rem;
+	}
+
+	h3 {
+		margin: 0 0 0.4rem;
+	}
+
+	.stack {
+		font-size: 0.9rem;
+		color: var(--primary);
+		margin: 0.7rem 0;
+	}
+
+	article a {
+		display: inline-block;
+		margin-top: 0.4rem;
+		font-weight: 600;
+	}
+
+	article a:hover {
+		text-decoration: underline;
+	}
+
+	@media (min-width: 1024px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.2rem;
+		}
+
+		article.card {
+			min-height: 220px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+	}
+</style>

@@ -1,0 +1,86 @@
+---
+const experience = [
+	{
+		company: "Sala Scala",
+		period: "Octubre 2024 - Febrero 2025",
+		role: "Full Stack Developer",
+		type: "Jornada completa · Remoto",
+		description:
+			"Responsable de la web y de la creación de componentes y utilidades para nuevas funcionalidades. Encargado del backend, consultas y creación de elementos clave para el desarrollo del producto.",
+		stack: ["React", "Styled Components", "Node.js", "MongoDB"],
+	},
+	{
+		company: "The Wise Dreams",
+		period: "Marzo 2024 - Mayo 2024",
+		role: "Full Stack Developer",
+		type: "Contrato de prácticas",
+		description:
+			"Desarrollo de una web para la gestión de inventario del material de la empresa. El proyecto evolucionó desde Bootstrap 5 hacia una interfaz más moderna centrada en la usabilidad.",
+		stack: ["React", "TailwindCSS", "Node.js", "MongoDB"],
+	},
+];
+---
+
+<section id="experiencia" class="section">
+	<div class="container">
+		<h2 class="section-title">Experiencia</h2>
+		<div class="timeline">
+			{
+				experience.map((job) => (
+					<article class="card job">
+						<p class="job-period">{job.period}</p>
+						<h3>{job.company}</h3>
+						<p class="job-role">{job.role}</p>
+						<p class="job-type">{job.type}</p>
+						<p class="section-text">{job.description}</p>
+						<p class="stack">{job.stack.join(" · ")}</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.timeline {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.job-period {
+		margin: 0;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		color: var(--primary);
+		font-weight: 600;
+		letter-spacing: 0.5px;
+	}
+
+	h3 {
+		margin: 0.5rem 0 0.2rem;
+	}
+
+	.job-role {
+		margin: 0;
+		font-weight: 700;
+	}
+
+	.job-type {
+		margin: 0.2rem 0 0.8rem;
+		color: var(--text-soft);
+	}
+
+	.stack {
+		margin: 0.9rem 0 0;
+		color: var(--primary);
+		font-size: 0.9rem;
+	}
+
+	@media (min-width: 1024px) {
+		.timeline {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.2rem;
+		}
+	}
+</style>
