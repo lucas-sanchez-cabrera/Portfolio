@@ -1,8 +1,8 @@
-# Portfolio - Lucas Sanchez Cabrera
+# Portfolio - Lucas Sánchez Cabrera
 
 Portfolio personal desarrollado con Astro para mostrar perfil profesional, experiencia y proyectos.
 
-## Tecnologias
+## Tecnologías
 
 - Astro
 - HTML + CSS
@@ -11,7 +11,7 @@ Portfolio personal desarrollado con Astro para mostrar perfil profesional, exper
 ## Secciones de la web
 
 - Inicio
-- Sobre mi
+- Sobre mí
 - Experiencia
 - Proyectos
 - Contacto
@@ -44,14 +44,14 @@ Portfolio personal desarrollado con Astro para mostrar perfil profesional, exper
 
 ## Comandos
 
-Ejecuta estos comandos desde la raiz del proyecto:
+Ejecuta estos comandos desde la raíz del proyecto:
 
 - `npm install` - Instala dependencias.
 - `npm run dev` - Inicia el servidor de desarrollo en `http://localhost:4321`.
-- `npm run build` - Genera el build de produccion en `dist/`.
-- `npm run preview` - Previsualiza localmente el build de produccion.
+- `npm run build` - Genera el build de producción en `dist/`.
+- `npm run preview` - Previsualiza localmente el build de producción.
 
-## Personalizacion rapida
+## Personalización rápida
 
 - Foto: reemplaza `public/foto-lucas.jpg`.
 - CV: reemplaza `public/Lucas-Sanchez-Cabrera-CV.pdf`.
@@ -60,5 +60,5 @@ Ejecuta estos comandos desde la raiz del proyecto:
 
 ## Autor
 
-Lucas Sanchez Cabrera  
-Programador Full Stack
+Lucas Sánchez Cabrera  
+Programador Full-Stack
