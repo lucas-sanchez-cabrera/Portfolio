@@ -82,4 +82,9 @@ a {
 	.section-title {
 		margin-bottom: 1.2rem;
 	}
+
+	/* En sobremesa dejamos que el texto ocupe todo el ancho disponible */
+	.section-text {
+		max-width: 100%;
+	}
 }
