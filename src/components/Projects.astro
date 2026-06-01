@@ -1,4 +1,8 @@
 ---
+// Para añadir imágenes a un proyecto:
+// 1) Guarda los archivos en /public/projects/
+// 2) Usa "images" con una lista de objetos { src, alt }
+//    Ejemplo: images: [{ src: "/projects/mi-app-1.webp", alt: "Pantalla principal" }]
 const projects = [
 	{
 		title: "Stockise",
@@ -6,20 +10,31 @@ const projects = [
 			"Aplicación para simplificar la gestión de inventario en negocios de cualquier tamaño, con control de stock en tiempo real e interfaz intuitiva.",
 		stack: ["React", "Node.js", "MongoDB", "TailwindCSS"],
 		url: "https://github.com/lucas-sanchez-cabrera/Stockise",
-	},
-	{
-		title: "NutriMarket",
-		description:
-			"Tienda en línea orientada a una experiencia de compra cómoda, con reparto a domicilio, arquitectura full-stack y enfoque en escalabilidad.",
-		stack: ["MySQL", "Spring Boot", "Java", "React", "TailwindCSS"],
-		url: "https://github.com/lucas-sanchez-cabrera/nutriMarket",
+		images: [
+			{ src: "/Stockize2.png", alt: "Vista principal de Stockise" },
+			{ src: "/Stockize1.png", alt: "Vista secundaria de Stockise" },
+		],
 	},
 	{
 		title: "Cuenta-Goles",
 		description:
 			"App web para contar goles entre amigos: ranking, gráficas y clasificación semanal con sistema de puntos.",
-			stack: ["Vue.js", "Vite", "Node.js", "Express", "MongoDB", "Chart.js", "Docker"],
+		stack: ["Vue.js", "Vite", "Node.js", "Express", "MongoDB", "Chart.js", "Docker"],
 		url: "https://github.com/lucas-sanchez-cabrera/Cuenta-Goles",
+		images: [
+			{ src: "/Cuenta-Goles1.png", alt: "Login" },
+			{ src: "/Cuenta-Goles2.png", alt: "Main" },
+			{ src: "/Cuenta-Goles3.png", alt: "Clasificacion" },],
+	},
+	{
+		title: "NutriMarket",
+		description:
+			"Mi primera web-app y con la que experimenté React.Tienda en línea orientada a una experiencia de compra cómoda, con reparto a domicilio, arquitectura full-stack y enfoque en escalabilidad.",
+		stack: ["MySQL", "Spring Boot", "Java", "React", "TailwindCSS"],
+		url: "https://github.com/lucas-sanchez-cabrera/nutriMarket",
+		images: [
+			{ src: "/NutriMarket1.png", alt: "Main" },
+		],
 	},
 ];
 ---
@@ -31,6 +46,46 @@ const projects = [
 			{
 				projects.map((project) => (
 					<article class="card">
+						{
+							project.images.length > 0 && (
+								<div class="project-carousel" data-carousel>
+									<div class="project-track" data-track>
+										{
+											project.images.map((image) => (
+												<div class="project-slide">
+													<img
+														class="project-image"
+														src={image.src}
+														alt={image.alt || `Captura del proyecto ${project.title}`}
+														loading="lazy"
+														decoding="async"
+														draggable="false"
+													/>
+												</div>
+											))
+										}
+									</div>
+									{
+										project.images.length > 1 && (
+											<>
+												<div class="project-dots" aria-label={`Selector de imágenes de ${project.title}`}>
+													{
+														project.images.map((_, index) => (
+															<button
+																type="button"
+																class={`project-dot ${index === 0 ? "is-active" : ""}`}
+																data-dot={index}
+																aria-label={`Ir a imagen ${index + 1}`}
+															></button>
+														))
+													}
+												</div>
+											</>
+										)
+									}
+								</div>
+							)
+						}
 						<h3>{project.title}</h3>
 						<p class="section-text">{project.description}</p>
 						<p class="stack">{project.stack.join(" · ")}</p>
@@ -52,6 +107,61 @@ const projects = [
 
 	article.card {
 		padding: 1.2rem;
+	}
+
+	.project-image {
+		width: 100%;
+		aspect-ratio: 16 / 7;
+		object-fit: cover;
+		border-radius: 10px;
+		border: 1px solid var(--border);
+		background: color-mix(in oklab, var(--card) 75%, black 25%);
+	}
+
+	.project-carousel {
+		position: relative;
+		margin-bottom: 0.9rem;
+		overflow: hidden;
+		border-radius: 10px;
+		touch-action: pan-y;
+		cursor: grab;
+	}
+
+	.project-carousel:active {
+		cursor: grabbing;
+	}
+
+	.project-track {
+		display: flex;
+		transition: transform 0.28s ease;
+		user-select: none;
+	}
+
+	.project-slide {
+		width: 100%;
+		flex: 0 0 100%;
+	}
+
+	.project-dots {
+		display: flex;
+		justify-content: center;
+		gap: 0.4rem;
+		padding-top: 0.55rem;
+	}
+
+	.project-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		border: 1px solid color-mix(in oklab, var(--border) 90%, white 10%);
+		background: color-mix(in oklab, var(--border) 70%, transparent 30%);
+		padding: 0;
+		cursor: pointer;
+	}
+
+	.project-dot.is-active {
+		background: var(--primary);
+		border-color: var(--primary);
 	}
 
 	h3 {
@@ -79,6 +189,45 @@ const projects = [
 		text-decoration: underline;
 	}
 
+	@media (max-width: 900px) {
+		article.card {
+			padding: 1rem;
+		}
+
+		.project-slide {
+			display: flex;
+			justify-content: center;
+		}
+
+		.project-image {
+			/* En móvil el borde se ajusta al tamaño real de la imagen */
+			width: auto;
+			max-width: 100%;
+			height: auto;
+			max-height: 260px;
+			aspect-ratio: auto;
+			object-fit: contain;
+			display: block;
+			border-radius: 9px;
+			background: transparent;
+		}
+
+		.project-carousel {
+			margin-bottom: 0.75rem;
+			border-radius: 9px;
+		}
+
+		.project-dots {
+			gap: 0.5rem;
+			padding-top: 0.65rem;
+		}
+
+		.project-dot {
+			width: 10px;
+			height: 10px;
+		}
+	}
+
 	@media (min-width: 1024px) {
 		.grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -89,7 +238,105 @@ const projects = [
 			min-height: 220px;
 			display: flex;
 			flex-direction: column;
-			justify-content: space-between;
+			justify-content: flex-start;
+		}
+
+		article.card a {
+			margin-top: auto;
 		}
 	}
 </style>
+
+<script>
+	// @ts-nocheck
+	const carousels = document.querySelectorAll(".project-carousel[data-carousel]");
+
+	carousels.forEach((carousel) => {
+		const track = /** @type {HTMLElement | null} */ (carousel.querySelector("[data-track]"));
+		const dots = Array.from(carousel.querySelectorAll("[data-dot]"));
+		const total = dots.length || (track?.children.length ?? 0);
+
+		if (!track || total <= 1) {
+			return;
+		}
+
+		const trackEl = /** @type {HTMLElement} */ (track);
+
+		let index = 0;
+		let startX = 0;
+		let deltaX = 0;
+		let dragging = false;
+
+		const updateDots = () => {
+			dots.forEach((dot, dotIndex) => {
+				dot.classList.toggle("is-active", dotIndex === index);
+			});
+		};
+
+		/** @param {number} newIndex */
+		const goTo = (newIndex) => {
+			index = (newIndex + total) % total;
+			trackEl.style.transition = "transform 0.28s ease";
+			const offsetPx = -index * carousel.clientWidth;
+			trackEl.style.transform = `translateX(${offsetPx}px)`;
+			updateDots();
+		};
+
+		dots.forEach((dot, dotIndex) => {
+			dot.addEventListener("click", () => goTo(dotIndex));
+		});
+
+		carousel.addEventListener("pointerdown", (event) => {
+			const pointerEvent = /** @type {PointerEvent} */ (event);
+			if (pointerEvent.pointerType === "mouse" && pointerEvent.button !== 0) {
+				return;
+			}
+
+			dragging = true;
+			startX = pointerEvent.clientX;
+			deltaX = 0;
+			trackEl.style.transition = "none";
+			carousel.setPointerCapture(pointerEvent.pointerId);
+			pointerEvent.preventDefault();
+		});
+
+		carousel.addEventListener("pointermove", (event) => {
+			if (!dragging) {
+				return;
+			}
+
+			const pointerEvent = /** @type {PointerEvent} */ (event);
+			deltaX = pointerEvent.clientX - startX;
+			const offsetPx = -index * carousel.clientWidth + deltaX;
+			trackEl.style.transform = `translateX(${offsetPx}px)`;
+			pointerEvent.preventDefault();
+		});
+
+		const finishDrag = () => {
+			if (!dragging) {
+				return;
+			}
+
+			dragging = false;
+			const threshold = carousel.clientWidth * 0.15;
+
+			if (deltaX > threshold) {
+				goTo(index - 1);
+				return;
+			}
+
+			if (deltaX < -threshold) {
+				goTo(index + 1);
+				return;
+			}
+
+			goTo(index);
+		};
+
+		carousel.addEventListener("pointerup", finishDrag);
+		carousel.addEventListener("pointercancel", finishDrag);
+		carousel.addEventListener("pointerleave", finishDrag);
+
+		window.addEventListener("resize", () => goTo(index));
+	});
+</script>
